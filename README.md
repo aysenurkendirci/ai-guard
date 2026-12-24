@@ -572,7 +572,7 @@ Danışmanımıza, görüşleriyle katkıda bulunan jüri üyelerine ve deneyler
 
 ## Lisans notları
 
-Proje Doğuş Üniversitesi YM 491 dersi kapsamında akademik amaçla geliştirilmiştir. Kullanılan bazı bileşenlerin kendi lisans koşulları vardır:
+Proje Doğuş Üniversitesi YM 491 dersi kapsamında akademik amaçla geliştirilmiştir. Repodaki kod [MIT lisansıyla](LICENSE) paylaşılıyor. Kullanılan aşağıdaki bileşenler bu lisansa dahil değildir; her birinin kendi lisans koşulları vardır:
 
 | Bileşen | Lisans |
 |---|---|
