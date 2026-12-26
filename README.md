@@ -29,6 +29,31 @@
 
 ---
 
+## English summary
+
+**AI-Guard** is a zero-trust proctoring platform for online exams. It combines a web exam app with a security agent on the candidate's computer (Windows and macOS), merges camera, microphone, browser, device and network signals into one explainable risk score, and shows risky sessions to a human reviewer after the exam. The system never decides that someone cheated; the reviewer does.
+
+- **Stack:** ASP.NET Core (.NET 8), EF Core, PostgreSQL, SignalR, React 19 + TypeScript, Python FastAPI vision service, Docker Compose
+- **Privacy:** no continuous recording; only event frames are kept, encrypted with AES-256-GCM and deleted when their retention period ends
+- **Load test:** with 25 simulated candidates sending 1 frame per second, 95% of events were processed within **215 ms** (target: 3 s)
+- **Limits:** the liveness target was not met, and gaze and phone detection fell short of theirs. All results are in the [evaluation table](#değerlendirme-sonuçları)
+
+Built by a team of five as a research project in Software Engineering at Doğuş University. The rest of this README is in Turkish.
+
+### My contribution (Ayşe Nur Kendirci)
+
+I worked mainly on the .NET backend, and also on the web interface and the load experiment.
+
+- **Database:** designed the PostgreSQL data model and EF Core migrations, with constraints for one attempt per candidate and an append-only audit log
+- **Risk engine:** built event collection and the explainable risk score, where repeated events add up, older ones fade, and false alarms are removed from the score
+- **Identity checks:** built the backend flow for consent, enrolment photo and pre-exam verification, including encrypted storage of face vectors and evidence
+- **Review and reports:** built the reviewer API, SignalR notifications, and PDF and Excel candidate reports
+- **Data protection:** automatic deletion after the retention period, versioned consent texts, role-based access policies, and fixes for race conditions and account locking
+- **Web interface:** redesigned the candidate, reviewer and admin screens in React, with a dark theme and mobile layout fixes
+- **Load experiment:** wrote the Locust virtual candidates, the runner for 60 randomised runs, and the statistical analysis
+
+---
+
 ## Genel bakış
 
 Çevrim içi sınavlarda kopya artık yalnızca masadaki telefona bakmak değil. Sanal makine, uzak masaüstü, odadaki ikinci bir kişi ya da kimlik doğrulamada kameraya tutulan bir fotoğraf, yalnızca sekme değişikliğini izleyen çözümleri kolayca aşabiliyor. Canlı gözetim ise değerlendiriciyi sınav boyunca ekran başına bağlıyor.
